@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <rect width="800" height="1000" fill="#F8F3EA"/>
+  <rect x="44" y="44" width="712" height="912" rx="356" fill="#E9DDCA" fill-opacity="0.3" stroke="#C9A66B" stroke-width="2"/>
+  <rect x="64" y="64" width="672" height="872" rx="336" fill="none" stroke="#C9A66B" stroke-width="1" stroke-dasharray="5 6"/>
+  <path d="M400 340C358 398 348 450 400 510C452 450 442 398 400 340Z" fill="#C9A66B" fill-opacity="0.22" stroke="#C9A66B" stroke-width="2.2"/>
+  <path d="M400 356V502M400 414L374 390M400 448L426 424" stroke="#49372C" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+  <text x="400" y="600" text-anchor="middle" font-family="Georgia, serif" font-size="32" fill="#49372C">Couple Moment 03</text>
+  <text x="400" y="644" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#7A6252">Replace with assets/photos/photo-3.jpg</text>
+</svg>

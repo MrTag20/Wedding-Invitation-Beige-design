@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "pageTitle": "Groom Name & Bride Name — Wedding Invitation",
+    "description": "You are warmly invited to celebrate the wedding of Groom Name & Bride Name.",
+    "locale": "en-IN"
+  },
+  "theme": {
+    "ivory": "#F8F3EA",
+    "champagneGold": "#C9A66B",
+    "warmBeige": "#E9DDCA",
+    "deepBrown": "#49372C",
+    "white": "#FFFFFF",
+    "softIvoryVeil": "rgba(248, 243, 234, 0.56)"
+  },
+  "assets": {
+    "openingVideo": "assets/opening-video.mp4",
+    "openingPoster": "assets/opening-poster.jpg",
+    "backgroundImage": "assets/background.jpg",
+    "music": "assets/music/wedding-melody.mp3"
+  },
+  "opening": {
+    "tapInstruction": "TAP TO OPEN",
+    "tapSubtext": "Touch to reveal the invitation",
+    "muteVideo": true
+  },
+  "music": {
+    "title": "Wedding Melody",
+    "fadeInDurationMs": 2200,
+    "targetVolume": 0.65,
+    "loop": true
+  },
+  "couple": {
+    "groom": {
+      "fullName": "Groom Full Name",
+      "parents": "Son of Mr. Groom Father & Mrs. Groom Mother",
+      "familyName": "The Groom Family"
+    },
+    "bride": {
+      "fullName": "Bride Full Name",
+      "parents": "Daughter of Mr. Bride Father & Mrs. Bride Mother",
+      "familyName": "The Bride Family"
+    },
+    "ampersand": "&"
+  },
+  "invitation": {
+    "showIslamicOrnament": true,
+    "bismillahText": "In the Name of Allah, the Most Gracious, the Most Merciful",
+    "togetherLine": "Together With Their Families",
+    "message": "Request the honour of your presence and blessings as they unite in sacred matrimony.",
+    "scrollPrompt": "Scroll to Continue"
+  },
+  "wedding": {
+    "eyebrow": "Save the Date",
+    "title": "The Wedding Celebration",
+    "pullPrompt": "PULL TO REVEAL",
+    "pullHint": "Drag the golden tassel down or tap",
+    "revealedHeading": "THE WEDDING DAY",
+    "showIslamicOrnament": true,
+    "dateISO": "2027-02-14",
+    "time24": "19:00",
+    "endTime24": "23:30",
+    "displayTime": "Nikah • 7:00 PM Onwards",
+    "venueName": "Sample Heritage Palace",
+    "calendarTitle": "Wedding of Groom Full Name & Bride Full Name",
+    "calendarDetails": "Join us in celebrating the wedding ceremony at Sample Heritage Palace.",
+    "completedText": "Celebrating Together Forever"
+  },
+  "functions": [
+    {
+      "name": "Mehendi & Afternoon High Tea",
+      "dateISO": "2027-02-12",
+      "time": "4:00 PM – 7:30 PM",
+      "venue": "Sample Courtyard Gardens",
+      "dressCode": "Floral Pastels & Ivory",
+      "themeColour": "Pistachio Sage",
+      "themeSwatch": "#9AA587"
+    },
+    {
+      "name": "Sangeet & Qawwali Night",
+      "dateISO": "2027-02-13",
+      "time": "7:30 PM – 11:30 PM",
+      "venue": "Sample Mirror Courtyard",
+      "dressCode": "Indo-Western & Champagne",
+      "themeColour": "Champagne Gold",
+      "themeSwatch": "#C9A66B"
+    },
+    {
+      "name": "Nikah Ceremony",
+      "dateISO": "2027-02-14",
+      "time": "7:00 PM Onwards",
+      "venue": "Sample Heritage Palace",
+      "dressCode": "Traditional Ivory & Gold",
+      "themeColour": "Royal Ivory",
+      "themeSwatch": "#E9DDCA"
+    }
+  ],
+  "story": {
+    "eyebrow": "Our Story",
+    "title": "Moments Written in Time",
+    "subtitle": "Two hearts, one timeless journey",
+    "gallery": [
+      {
+        "image": "assets/photos/photo-1.jpg",
+        "caption": "Moments of Togetherness",
+        "alt": "Couple portrait 1"
+      },
+      {
+        "image": "assets/photos/photo-2.jpg",
+        "caption": "Timeless Memories",
+        "alt": "Couple portrait 2"
+      },
+      {
+        "image": "assets/photos/photo-3.jpg",
+        "caption": "Side by Side, Forever",
+        "alt": "Couple portrait 3"
+      },
+      {
+        "image": "assets/photos/photo-4.jpg",
+        "caption": "Walking Into Forever",
+        "alt": "Couple portrait 4"
+      }
+    ]
+  },
+  "reception": {
+    "enabled": true,
+    "eyebrow": "Walima Celebration",
+    "title": "Grand Reception",
+    "dateISO": "2027-02-15",
+    "time": "7:30 PM Onwards",
+    "venue": "Sample Royal Durbar Hall",
+    "address": "456 Sample Heritage Marg, Sample City",
+    "note": "Join our families for an evening of warm blessings, melodies, and dinner."
+  },
+  "location": {
+    "eyebrow": "Venue & Travel",
+    "title": "Wedding Location",
+    "venueName": "Sample Heritage Palace",
+    "address": "123 Sample Royal Boulevard, Heritage Enclave, Sample City 000000",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sample+Heritage+Palace",
+    "directionsLabel": "Get Directions",
+    "copyLabel": "Copy Address",
+    "copiedMessage": "Address copied to clipboard!"
+  },
+  "closing": {
+    "headline": "WE CAN'T WAIT TO CELEBRATE WITH YOU!",
+    "subtitle": "With heartfelt love and warmest regards,",
+    "whatsapp": {
+      "label": "RSVP via WhatsApp",
+      "number": "910000000000",
+      "message": "Assalamu Alaikum / Hello! We are delighted to confirm our attendance for the wedding."
+    },
+    "creator": {
+      "credit": "Created by Stova Media",
+      "inquiryText": "Inquire for your custom digital wedding invitation",
+      "whatsappDisplay": "+91 9088785701",
+      "whatsappNumber": "919088785701",
+      "whatsappMessage": "Hello Stova Media! I saw your floral luxury wedding invitation and would love to connect regarding a custom invitation."
+    }
+  }
+}

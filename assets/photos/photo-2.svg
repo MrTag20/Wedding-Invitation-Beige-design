@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <rect width="800" height="1000" fill="#F8F3EA"/>
+  <rect x="44" y="44" width="712" height="912" rx="356" fill="#E9DDCA" fill-opacity="0.45" stroke="#C9A66B" stroke-width="2"/>
+  <rect x="64" y="64" width="672" height="872" rx="336" fill="none" stroke="#C9A66B" stroke-width="1" stroke-dasharray="5 6"/>
+  <circle cx="370" cy="430" r="62" fill="none" stroke="#C9A66B" stroke-width="4"/>
+  <circle cx="430" cy="430" r="62" fill="none" stroke="#49372C" stroke-width="3" opacity="0.7"/>
+  <text x="400" y="600" text-anchor="middle" font-family="Georgia, serif" font-size="32" fill="#49372C">Couple Moment 02</text>
+  <text x="400" y="644" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#7A6252">Replace with assets/photos/photo-2.jpg</text>
+</svg>

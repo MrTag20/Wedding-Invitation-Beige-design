@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Floral Wedding Invitation</title>
+  <meta name="description" content="Interactive luxury floral wedding invitation" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-locked">
+  <!-- Full-Screen Falling Flower Petals Layer (Above backgrounds, behind text & buttons) -->
+  <div class="falling-petals-layer" id="fallingPetalsLayer" aria-hidden="true"></div>
+
+  <!-- Floating Music Control (Revealed cleanly after guest's first tap) -->
+  <div class="music-control" id="musicControl" aria-hidden="true">
+    <audio id="bgAudio" preload="auto"></audio>
+    <button
+      type="button"
+      id="musicToggleBtn"
+      class="music-btn"
+      aria-label="Play or pause background music"
+      aria-pressed="false"
+    >
+      <span class="music-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+      </span>
+      <span class="music-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span class="music-label" id="musicLabel">Music</span>
+    </button>
+  </div>
+
+  <main id="pageContainer" class="page-container">
+    <!-- =======================================================================
+         SECTION 1: CINEMATIC OPENING VIDEO + FROZEN FINAL-FRAME HERO REVEAL
+         ======================================================================= -->
+    <section
+      id="section-invitation"
+      class="hero-video-section"
+      aria-label="Wedding Invitation Opening"
+    >
+      <div class="hero-ambient-backdrop" aria-hidden="true"></div>
+
+      <div class="hero-stage-frame" id="heroStageFrame">
+        <video
+          id="openingVideo"
+          class="hero-video"
+          playsinline
+          preload="auto"
+          aria-label="Opening wedding doors animation"
+        ></video>
+
+        <!-- INITIAL STATE: TAP TO OPEN OVER EXACT FIRST FRAME -->
+        <button
+          type="button"
+          id="tapToOpenOverlay"
+          class="tap-to-open-overlay"
+          aria-label="Tap to open wedding invitation"
+        >
+          <span class="tap-indicator" aria-hidden="true">
+            <span class="tap-ripple"></span>
+            <span class="tap-ripple tap-ripple-delay"></span>
+            <span class="tap-hand">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M16 5v8M16 13c0-1.5 2.5-1.5 2.5 0v3.5M18.5 14.5c0-1.5 2.5-1.5 2.5 0v3M21 16c0-1.3 2.3-1.3 2.3 0v5.5c0 4.2-3 7.5-7.3 7.5-3.4 0-5.4-1.8-7.4-5.2l-1.9-3.1c-.7-1.1.7-2.4 1.8-1.6L12 21V8.5C12 7 14 7 14 8.5V15" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </span>
+          <span class="tap-text" id="tapInstructionText">TAP TO OPEN</span>
+          <span class="tap-subtext" id="tapSubtext"></span>
+        </button>
+
+        <!-- REVEALED AFTER VIDEO ENDS: GRADUAL INVITATION OVER FROZEN FINAL FRAME -->
+        <div
+          id="heroRevealOverlay"
+          class="hero-reveal-overlay"
+          aria-hidden="true"
+        >
+          <div class="hero-reveal-inner">
+            <!-- Islamic Ornamental Decoration -->
+            <div class="islamic-ornament" id="islamicOrnament" aria-hidden="true">
+              <svg viewBox="0 0 180 56" width="146" height="45" fill="none">
+                <path d="M10 34H58M122 34H170" stroke="currentColor" stroke-width="0.9" opacity="0.7" />
+                <path d="M90 6L95.5 20.5L110 26L95.5 31.5L90 46L84.5 31.5L70 26L84.5 20.5L90 6Z" stroke="currentColor" stroke-width="1.1" fill="currentColor" fill-opacity="0.12" />
+                <polygon points="90,14 98,26 90,38 82,26" stroke="currentColor" stroke-width="0.9" fill="none" />
+                <circle cx="90" cy="26" r="3" fill="currentColor" />
+                <path d="M62 34C68 28 74 28 78 34M102 34C106 28 112 28 118 34" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <p class="bismillah-text reveal-step" id="bismillahText"></p>
+            <p class="hero-together reveal-step" id="heroTogetherLine"></p>
+
+            <div class="hero-couple reveal-step">
+              <h1 class="hero-name" id="heroGroomName"></h1>
+              <p class="hero-parents" id="heroGroomParents"></p>
+
+              <span class="hero-amp" id="heroAmpersand">&amp;</span>
+
+              <h2 class="hero-name" id="heroBrideName"></h2>
+              <p class="hero-parents" id="heroBrideParents"></p>
+            </div>
+
+            <p class="hero-message reveal-step" id="heroMessage"></p>
+            <p class="hero-date reveal-step" id="heroWeddingDate"></p>
+
+            <a
+              href="#section-save-the-date"
+              class="hero-scroll-cue reveal-step"
+              id="heroScrollCue"
+            >
+              <span id="heroScrollPrompt">Scroll to Continue</span>
+              <span class="cue-chevron" aria-hidden="true">⌄</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTIONS 2–7 ON GLOBAL ARCHITECTURAL FLORAL BACKGROUND
+         ======================================================================= -->
+    <div id="invitationBody" class="invitation-body" hidden>
+      <!-- SECTION 2: SAVE THE DATE (Interactive Pull-to-Reveal Tassel) -->
+      <section id="section-save-the-date" class="floral-section anim-section">
+        <div class="arch-content save-date-arch">
+          <!-- Initial State: Hanging Golden Tassel Pull-to-Reveal -->
+          <div id="pullRevealStage" class="pull-reveal-stage">
+            <div class="ornament-flourish" aria-hidden="true">
+              <svg viewBox="0 0 120 22" width="110" height="20" fill="none">
+                <path d="M4 11H44M76 11H116" stroke="currentColor" stroke-width="0.9" />
+                <path d="M60 3L65 11L60 19L55 11Z" stroke="currentColor" stroke-width="1.1" />
+                <circle cx="49" cy="11" r="1.5" fill="currentColor" />
+                <circle cx="71" cy="11" r="1.5" fill="currentColor" />
+              </svg>
+            </div>
+
+            <p class="section-eyebrow" id="saveDatePromptEyebrow"></p>
+            <h2 class="section-heading" id="saveDatePromptTitle"></h2>
+
+            <div class="tassel-assembly" id="tasselAssembly">
+              <div class="tassel-anchor-pin" aria-hidden="true"></div>
+              <div class="tassel-cord" id="tasselCord" aria-hidden="true"></div>
+              <button
+                type="button"
+                id="tasselHandle"
+                class="tassel-handle"
+                aria-expanded="false"
+                aria-controls="saveDateRevealed"
+                aria-label="Pull down or press to reveal the wedding date"
+              >
+                <svg class="tassel-svg" viewBox="0 0 76 132" width="64" height="112" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="goldSilkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#EBD3A2" />
+                      <stop offset="48%" stop-color="#C9A66B" />
+                      <stop offset="100%" stop-color="#8A642B" />
+                    </linearGradient>
+                    <linearGradient id="tasselFringeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#DFC188" />
+                      <stop offset="55%" stop-color="#C9A66B" />
+                      <stop offset="100%" stop-color="#9A7338" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Top Ring & Knot -->
+                  <circle cx="38" cy="12" r="8" stroke="url(#goldSilkGrad)" stroke-width="2.5" fill="#F8F3EA" />
+                  <circle cx="38" cy="24" r="7" fill="url(#goldSilkGrad)" />
+                  <rect x="29" y="29" width="18" height="7" rx="3.5" fill="#8A642B" />
+                  <!-- Ornamental Cap -->
+                  <path d="M22 48C22 39 29 34 38 34C47 34 54 39 54 48H22Z" fill="url(#goldSilkGrad)" />
+                  <rect x="21" y="47" width="34" height="5" rx="2.5" fill="#7D5822" />
+                  <!-- Flowing Silk Tassel Strands -->
+                  <path d="M23 52L17 120C21 124 26 126 30 126L31 52H23Z" fill="url(#tasselFringeGrad)" />
+                  <path d="M31 52L29 127C33 128 36 128 38 128L38 52H31Z" fill="#DFC188" />
+                  <path d="M38 52L38 128C40 128 43 128 47 127L45 52H38Z" fill="url(#tasselFringeGrad)" />
+                  <path d="M45 52L46 126C50 126 55 124 59 120L53 52H45Z" fill="#B58D4E" />
+                  <!-- Strand Highlight Lines -->
+                  <path d="M26 55L22 118M34 55L33 124M42 55L43 124M50 55L54 118" stroke="#F8E9C8" stroke-width="0.9" opacity="0.65" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="pull-instruction-wrap">
+              <span class="pull-finger-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M12 4v14M7 13l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <p class="pull-instruction-text" id="pullPromptText">PULL TO REVEAL</p>
+              <p class="pull-hint-sub" id="pullHintSub"></p>
+            </div>
+          </div>
+
+          <!-- Decorative Petals Layer (plays briefly on reveal) -->
+          <div id="revealPetals" class="reveal-petals" aria-hidden="true"></div>
+
+          <!-- Revealed Wedding Date & Countdown Content -->
+          <div id="saveDateRevealed" class="save-date-revealed" hidden>
+            <div class="islamic-ornament save-date-ornament" id="saveDateIslamicOrnament" aria-hidden="true">
+              <svg viewBox="0 0 180 48" width="132" height="36" fill="none">
+                <path d="M12 24H58M122 24H168" stroke="currentColor" stroke-width="0.9" opacity="0.7" />
+                <path d="M90 4L95 18L109 23L95 28L90 42L85 28L71 23L85 18L90 4Z" stroke="currentColor" stroke-width="1.1" fill="currentColor" fill-opacity="0.14" />
+                <polygon points="90,11 97,23 90,35 83,23" stroke="currentColor" stroke-width="0.9" fill="none" />
+                <circle cx="90" cy="23" r="2.8" fill="currentColor" />
+              </svg>
+            </div>
+
+            <p class="section-eyebrow" id="saveDateEyebrow"></p>
+            <h2 class="section-heading save-date-revealed-title" id="saveDateRevealedHeading">THE WEDDING DAY</h2>
+
+            <div class="save-date-lockup">
+              <p class="date-weekday" id="saveDateWeekday"></p>
+              <div class="date-cal-split">
+                <span class="date-day-num" id="saveDateDayNum"></span>
+                <span class="date-month-year" id="saveDateMonthYear"></span>
+              </div>
+              <p class="date-time" id="saveDateTime"></p>
+            </div>
+
+            <div class="countdown-row" id="countdownRow" aria-live="polite">
+              <div class="countdown-unit">
+                <span class="cd-value" id="cdDays">00</span>
+                <span class="cd-label">Days</span>
+              </div>
+              <div class="countdown-sep" aria-hidden="true">:</div>
+              <div class="countdown-unit">
+                <span class="cd-value" id="cdHours">00</span>
+                <span class="cd-label">Hours</span>
+              </div>
+              <div class="countdown-sep" aria-hidden="true">:</div>
+              <div class="countdown-unit">
+                <span class="cd-value" id="cdMinutes">00</span>
+                <span class="cd-label">Mins</span>
+              </div>
+              <div class="countdown-sep" aria-hidden="true">:</div>
+              <div class="countdown-unit">
+                <span class="cd-value" id="cdSeconds">00</span>
+                <span class="cd-label">Secs</span>
+              </div>
+            </div>
+            <p class="countdown-finished" id="countdownFinished" hidden></p>
+
+            <div class="section-actions">
+              <button type="button" id="addToCalendarBtn" class="btn-luxury btn-primary">
+                Add to Calendar
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: WEDDING FUNCTIONS CAROUSEL -->
+      <section id="section-functions" class="floral-section anim-section">
+        <div class="arch-content">
+          <div class="ornament-flourish" aria-hidden="true">
+            <svg viewBox="0 0 120 22" width="110" height="20" fill="none">
+              <path d="M4 11H44M76 11H116" stroke="currentColor" stroke-width="0.9" />
+              <path d="M60 3L65 11L60 19L55 11Z" stroke="currentColor" stroke-width="1.1" />
+            </svg>
+          </div>
+
+          <p class="section-eyebrow">Celebrations</p>
+          <h2 class="section-heading">Wedding Functions</h2>
+
+          <div class="carousel-shell" id="functionsCarousel">
+            <div class="carousel-viewport" id="functionsViewport">
+              <div class="carousel-track" id="functionsTrack"></div>
+            </div>
+
+            <div class="carousel-nav" id="functionsNav">
+              <button type="button" class="nav-circle" id="functionsPrev" aria-label="Previous function">
+                ‹
+              </button>
+              <div class="nav-dots" id="functionsDots" role="tablist" aria-label="Wedding functions"></div>
+              <button type="button" class="nav-circle" id="functionsNext" aria-label="Next function">
+                ›
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: OUR STORY GALLERY -->
+      <section id="section-story" class="floral-section anim-section">
+        <div class="arch-content">
+          <div class="ornament-flourish" aria-hidden="true">
+            <svg viewBox="0 0 120 22" width="110" height="20" fill="none">
+              <path d="M4 11H44M76 11H116" stroke="currentColor" stroke-width="0.9" />
+              <path d="M60 3L65 11L60 19L55 11Z" stroke="currentColor" stroke-width="1.1" />
+            </svg>
+          </div>
+
+          <p class="section-eyebrow" id="storyEyebrow"></p>
+          <h2 class="section-heading" id="storyTitle"></h2>
+          <p class="section-subtitle" id="storySubtitle"></p>
+
+          <div class="carousel-shell" id="galleryCarousel">
+            <div class="carousel-viewport" id="galleryViewport">
+              <div class="carousel-track" id="galleryTrack"></div>
+            </div>
+
+            <div class="carousel-nav" id="galleryNav">
+              <button type="button" class="nav-circle" id="galleryPrev" aria-label="Previous photograph">
+                ‹
+              </button>
+              <div class="nav-dots" id="galleryDots" role="tablist" aria-label="Gallery photos"></div>
+              <button type="button" class="nav-circle" id="galleryNext" aria-label="Next photograph">
+                ›
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: GRAND RECEPTION -->
+      <section id="section-reception" class="floral-section anim-section">
+        <div class="arch-content">
+          <div class="ornament-flourish" aria-hidden="true">
+            <svg viewBox="0 0 120 22" width="110" height="20" fill="none">
+              <path d="M4 11H44M76 11H116" stroke="currentColor" stroke-width="0.9" />
+              <path d="M60 3L65 11L60 19L55 11Z" stroke="currentColor" stroke-width="1.1" />
+            </svg>
+          </div>
+
+          <p class="section-eyebrow" id="receptionEyebrow"></p>
+          <h2 class="section-heading" id="receptionTitle"></h2>
+
+          <div class="editorial-frame">
+            <p class="reception-date" id="receptionDate"></p>
+            <p class="reception-time" id="receptionTime"></p>
+            <div class="thin-divider" aria-hidden="true"></div>
+            <p class="reception-venue" id="receptionVenue"></p>
+            <p class="reception-address" id="receptionAddress"></p>
+            <p class="reception-note" id="receptionNote"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: WEDDING LOCATION -->
+      <section id="section-location" class="floral-section anim-section">
+        <div class="arch-content">
+          <div class="ornament-flourish" aria-hidden="true">
+            <svg viewBox="0 0 120 22" width="110" height="20" fill="none">
+              <path d="M4 11H44M76 11H116" stroke="currentColor" stroke-width="0.9" />
+              <path d="M60 3L65 11L60 19L55 11Z" stroke="currentColor" stroke-width="1.1" />
+            </svg>
+          </div>
+
+          <p class="section-eyebrow" id="locationEyebrow"></p>
+          <h2 class="section-heading" id="locationTitle"></h2>
+
+          <div class="editorial-frame">
+            <h3 class="venue-heading" id="locationVenueName"></h3>
+            <p class="venue-full-address" id="locationAddress"></p>
+            <a
+              id="locationMapLink"
+              class="inline-map-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View on Google Maps →
+            </a>
+          </div>
+
+          <div class="section-actions">
+            <a
+              id="getDirectionsBtn"
+              class="btn-luxury btn-primary"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span id="directionsLabel">Get Directions</span>
+            </a>
+            <button type="button" id="copyAddressBtn" class="btn-luxury btn-outline">
+              <span id="copyLabel">Copy Address</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: CLOSING PAGE -->
+      <section id="section-closing" class="floral-section closing-section anim-section">
+        <div class="arch-content">
+          <div class="ornament-flourish" aria-hidden="true">
+            <svg viewBox="0 0 120 22" width="110" height="20" fill="none">
+              <path d="M4 11H44M76 11H116" stroke="currentColor" stroke-width="0.9" />
+              <path d="M60 3L65 11L60 19L55 11Z" stroke="currentColor" stroke-width="1.1" />
+            </svg>
+          </div>
+
+          <h2 class="closing-headline" id="closingHeadline"></h2>
+          <p class="closing-subtitle" id="closingSubtitle"></p>
+
+          <div class="closing-families" id="closingFamilies"></div>
+
+          <div class="closing-monogram" id="closingMonogram"></div>
+
+          <div class="section-actions" id="closingRsvpActions">
+            <a
+              id="whatsappRsvpBtn"
+              class="btn-luxury btn-primary"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >
+              <span id="whatsappLabel">RSVP via WhatsApp</span>
+            </a>
+          </div>
+
+          <footer class="closing-footer">
+            <p class="creator-credit" id="creatorCredit"></p>
+            <p class="creator-inquiry" id="creatorInquiry"></p>
+            <a
+              id="creatorWhatsappLink"
+              class="creator-wa-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-8.66 15l-1.2 4.38 4.49-1.18A10 10 0 1 0 12 2zm5.26 14.12c-.22.62-1.28 1.18-1.78 1.25-.46.07-1.05.1-1.7-.11-.4-.13-.9-.3-1.55-.58-2.72-1.18-4.5-3.95-4.63-4.13-.14-.18-1.1-1.46-1.1-2.79 0-1.33.69-1.98.94-2.25.24-.27.54-.34.72-.34h.52c.17 0 .4-.06.62.47.22.54.76 1.87.83 2.01.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.28.35-.41.48-.14.13-.28.28-.12.55.16.27.72 1.18 1.54 1.91 1.06.94 1.95 1.23 2.22 1.37.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.61-.13.25.09 1.59.75 1.86.88.27.14.45.2.52.32.07.11.07.66-.15 1.28z"/>
+              </svg>
+              <span id="creatorWhatsappText"></span>
+            </a>
+          </footer>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Calendar Selection Modal / Quick Picker -->
+  <div id="calendarChoiceBanner" class="toast-message" role="status" aria-live="polite" hidden></div>
+  <div id="toastMessage" class="toast-message" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
