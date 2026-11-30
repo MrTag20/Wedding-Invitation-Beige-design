@@ -122,6 +122,18 @@ body {
   transform: translateY(-1px);
 }
 
+@media (max-width: 640px) {
+  .music-btn {
+    padding: 8px 11px;
+    gap: 5px;
+    min-height: 40px;
+  }
+
+  .music-label {
+    display: none;
+  }
+}
+
 .music-icon {
   display: inline-flex;
   color: var(--color-gold);
@@ -576,17 +588,50 @@ body {
 }
 
 .floral-section {
+  position: relative;
   width: 100%;
+  min-height: 88dvh;
   aspect-ratio: 731 / 1024;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 37% 18% 25%;
+  padding: 40% 17% 26%;
   background-image: var(--bg-image-url);
-  background-size: cover;
-  background-position: center center;
+  background-size: 100% 3200%;
+  background-position: center 55.8%;
   background-repeat: no-repeat;
   background-color: var(--color-ivory);
+}
+
+@media (max-width: 560px) {
+  .floral-section {
+    padding: 45% 17% 28%;
+  }
+}
+
+/* Seamless 1:1 top floral arch & bottom floral base (zero left-right cropping) */
+.floral-section::before,
+.floral-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background-image: var(--bg-image-url);
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.floral-section::before {
+  top: 0;
+  aspect-ratio: 731 / 571;
+  background-position: center top;
+}
+
+.floral-section::after {
+  bottom: 0;
+  aspect-ratio: 731 / 453;
+  background-position: center bottom;
 }
 
 /* Keeps all text gracefully centered directly inside each section's floral arch interior
@@ -1099,7 +1144,7 @@ body {
 }
 
 .gallery-image-wrap {
-  width: min(100%, 175px);
+  width: min(100%, 210px);
   margin: 0 auto;
   overflow: hidden;
   border-radius: 12px;
